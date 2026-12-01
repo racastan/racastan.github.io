@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Tesla authorization code</title>
+<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem}
+#v{font-size:1.4rem;word-break:break-all;background:#f3f3f3;padding:1rem;border-radius:8px}
+button{font-size:1.2rem;padding:.6rem 1.2rem;margin-top:1rem}</style></head>
+<body><h1 id="h">Authorization code</h1><p id="hint">Copy this and paste it back in chat. It expires in a few minutes and works once.</p>
+<div id="v">(none)</div><button id="b">Copy</button>
+<script>
+// Static page: reads ?code= / ?error= from the URL and shows it. Sends nothing anywhere.
+var p=new URLSearchParams(location.search),c=p.get('code'),e=p.get('error'),s=p.get('state');
+var v=document.getElementById('v');
+if(c){v.textContent=c+(s?'  state='+s:'');}
+else if(e){document.getElementById('h').textContent='Tesla returned an error';v.textContent=e+': '+(p.get('error_description')||'');}
+document.getElementById('b').onclick=function(){navigator.clipboard.writeText(v.textContent).then(function(){this.textContent='Copied';}.bind(this));};
+</script></body></html>
